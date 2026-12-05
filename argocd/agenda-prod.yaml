@@ -1,0 +1,20 @@
+# Application do Argo CD: mantém o namespace luiz-junior-prod igual
+# ao que está em overlays/prod neste repositório (GitOps).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: agenda-prod-luiz-junior
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Luizfabio1005/lab3-openshift-config.git
+    targetRevision: main
+    path: overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: luiz-junior-prod
+  syncPolicy:
+    automated:
+      prune: true        # apaga do cluster o que sair do Git
+      selfHeal: true     # desfaz alterações manuais feitas no cluster
